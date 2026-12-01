@@ -97,6 +97,12 @@ simulate-burst:
 ## Run Simulation engine in chaos profile mode
 simulate-chaos:
 	cd simulation-engine && ./mvnw spring-boot:run -Dspring-boot.run.arguments="chaos 75 30 180 0.15"
+
+
+## Run Consumer engine in steady mode
+consumer-steady:
+	cd consumer-engine && java -jar target/consumer-engine-1.0-SNAPSHOT.jar 30 20
+
 # ── Help ──────────────────────────────────────────────────────────
 ## Print available commands
 help:
