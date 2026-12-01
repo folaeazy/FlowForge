@@ -34,7 +34,10 @@ public class FlowForgeQueryClient {
                 .build();
     }
 
-    /** Newest first, up to maxUrls. */
+    /** Newest first, up to maxUrls. *
+     * Asks the engine for the list of urls
+     */
+
     public List<UrlEntry> discover(int maxUrls) {
         List<UrlEntry> found = new ArrayList<>();
         int pageSize = 100;
