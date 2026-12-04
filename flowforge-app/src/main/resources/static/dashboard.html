@@ -408,12 +408,11 @@
         await loadMetrics();
         await loadGateway();
         await loadThroughput();
-        await loadRateLimits();
+
         await loadDLQ();
 
         setInterval(loadMetrics, 5000);
         setInterval(loadThroughput, 10000);
-        setInterval(loadRateLimits, 8000);
         setInterval(loadDLQ, 8000);
         setInterval(loadGateway, 5000)
 
@@ -462,7 +461,7 @@
     async function loadMetrics() {
         try {
             const response = await fetch(`${API_BASE}/api/metrics`);
-            const data = await response.json();
+            const m = await response.json();
 
             document.getElementById('metric-processed').textContent = formatNumber(m.processed);
             document.getElementById('metric-failed').textContent = formatNumber(m.failed);
@@ -500,7 +499,7 @@
 
     async function loadThroughput() {
         try {
-            const response = await fetch(`${API_BASE}/api/metrics/throughput?minutes=30`);
+            const response = await fetch(`${API_BASE}/api/metrics/throughput?minutes=20`);
             const data = await response.json();
 
             if (!throughputChart) {
@@ -555,38 +554,6 @@
         }
     }
 
-    // === RATE LIMITS ===
-    async function loadRateLimits() {
-        try {
-            const tenants = ['tenant-A', 'tenant-B', 'tenant-C', 'tenant-D', 'tenant-E'];
-            const container = document.getElementById('rate-limits-container');
-            container.innerHTML = '';
-
-            for (const tenant of tenants) {
-                try {
-                    const response = await fetch(`${API_BASE}/api/tenants/${tenant}/limit`);
-                    const data = await response.json();
-
-                    const html = `
-                        <div class="space-y-xs">
-                            <div class="flex justify-between font-mono-label text-mono-label uppercase">
-                                <span>${tenant.toUpperCase()}</span>
-                                <span>${Math.round(data.usagePercent)}%</span>
-                            </div>
-                            <div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
-                                <div class="h-full bg-primary-container transition-all duration-300" style="width: ${data.usagePercent}%"></div>
-                            </div>
-                        </div>
-                    `;
-                    container.insertAdjacentHTML('beforeend', html);
-                } catch (e) {
-                    console.error('Failed to load rate limit for', tenant, e);
-                }
-            }
-        } catch (error) {
-            console.error('Failed to load rate limits:', error);
-        }
-    }
 
     // === DLQ TABLE ===
     async function loadDLQ() {
@@ -622,7 +589,7 @@
     // === SHORTENED URLS TABLE (Jobs view) ===
     async function loadShortenedUrls(page) {
         try {
-            const response = await fetch(`${API_BASE}/api/urls?tenantId=${TENANT_ID}&page=${page}&size=${URLS_PAGE_SIZE}`);
+            const response = await fetch(`${API_BASE}/api/urls?page=${page}&size=${URLS_PAGE_SIZE}`);
             const urls = await response.json();
 
             const tbody = document.getElementById('urls-table-body');
