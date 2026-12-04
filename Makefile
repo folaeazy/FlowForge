@@ -103,6 +103,12 @@ simulate-chaos:
 consumer-steady:
 	cd consumer-engine && java -jar target/consumer-engine-1.0-SNAPSHOT.jar 30 20
 
+
+## Run Consumer engine in chaos mode
+consumer-chaos:
+	cd consumer-engine && java -jar target/consumer-engine-1.0-SNAPSHOT.jar 120 80
+
+
 # ── Help ──────────────────────────────────────────────────────────
 ## Print available commands
 help:
